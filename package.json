@@ -8,7 +8,7 @@
     "browserify": "./node_modules/browserify/bin/cmd.js -r ./converter/markdown.js:markdown > public/bundle.js",
     "nodemon": "./node_modules/nodemon/bin/nodemon.js",
     "dev": "npm run watchify & npm run nodemon",
-    "test": "./node_modules/mocha/bin/mocha converter/tests/markdown-test.js"
+    "test": "mocha converter/tests/markdown-test.js"
   },
   "repository": {
     "type": "git",
