@@ -12,10 +12,7 @@ var parseHeadline = function(str) {
    var stra = [];
    while ((stra = headlineRegExp.exec(str)) !== null) {
      count = stra[1].length;
-     str = str.replace(
-  stra[0],
-  '<h' + count + '> ' + stra[2].trim() + '</h' + count + '>' + '\n'
-);
+     str = str.replace(stra[0],'<h' + count + '> ' + stra[2].trim() + '</h' + count + '>' + '\n');
    }
    return str;
  }
@@ -25,11 +22,21 @@ var markdown = {
     'use strict';
     str = parseHeadline(str);
     str = parseBold(str);
+    str = parseItalic(str);
     str = parseHorizontaleLine(str);
     str = parseLink(str);
     return str;
   }
 };
+
+var parseItalic = function(str) {
+  var italicRegExp = /(\*|_)(.*?)\1/;
+  var stra = [];
+  while ((stra = italicRegExp.exec(str)) !== null) {
+    str = str.replace(stra[0], '<i>' + stra[2] + '</i>');
+  }
+  return str;
+}
 
 var parseHorizontaleLine = function(str) {
   var horizontalRegExp = /^(?:([\*\-_] ?)+)\1\1$/gm;
