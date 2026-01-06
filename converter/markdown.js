@@ -26,6 +26,7 @@ var markdown = {
     str = parseHeadline(str);
     str = parseBold(str);
     str = parseHorizontaleLine(str);
+    str = parseLink(str);
     return str;
   }
 };
@@ -35,6 +36,18 @@ var parseHorizontaleLine = function(str) {
   var stra = [];
   while ((stra = horizontalRegExp.exec(str)) !== null) {
     str = str.replace(stra[0], '\n<hr>\n');
+  }
+  return str;
+}
+
+var parseLink = function(str) {
+  var linkRegExp = /\[([^\[]+)\]\(([^\)]+)\)/;
+  var stra = [];
+  while ((stra = linkRegExp.exec(str)) !== null) {
+    str = str.replace(
+      stra[0],
+      '<a href="' + stra[2] + '">' + stra[1] + '</a>'
+    );
   }
   return str;
 }
